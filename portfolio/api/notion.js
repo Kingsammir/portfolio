@@ -2,7 +2,7 @@ export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Cache-Control', 's-maxage=60, stale-while-revalidate');
 
-  const NOTION_TOKEN = ntn_bd7010020285izgc0VzU5bIW76BKDaq1Qbl1q1iwRL94q9;
+  const NOTION_TOKEN = process.env.NOTION_TOKEN;
 
   if (!NOTION_TOKEN) {
     return res.status(500).json({ error: 'NOTION_TOKEN not set' });
