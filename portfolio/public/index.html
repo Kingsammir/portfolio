@@ -1,298 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Oyalana Samuel — AI Trainer & Python Dev</title>
-<meta name="description" content="Portfolio of Oyalana Samuel — AI Trainer, Python Developer, and Technical Writer.">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oyalana Samuel (Kama) | AI Evaluation &amp; Operations Specialist</title>
+<meta name="description" content="I evaluate AI outputs and improve support operations.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --bg: #0a0a0f; --bg2: #111118; --bg3: #1a1a24; --card: #16161f;
-    --border: rgba(255,255,255,0.07); --border2: rgba(255,255,255,0.12);
-    --text: #f0f0f5; --muted: #8888a0;
-    --accent: #7c6ef5; --accent2: #a594f9; --accent3: #c4b5fd;
-    --green: #4ade80; --teal: #2dd4bf; --amber: #fbbf24;
-  }
-  html { scroll-behavior: smooth; }
-  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
-
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 1rem 3rem;
-    background: rgba(10,10,15,0.85); backdrop-filter: blur(12px);
-    border-bottom: 0.5px solid var(--border);
-  }
-  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--text); text-decoration: none; }
-  .nav-logo span { color: var(--accent); }
-  .nav-links { display: flex; gap: 2rem; list-style: none; }
-  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
-  .nav-links a:hover { color: var(--text); }
-
-  .hero {
-    min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
-    padding: 8rem 3rem 4rem; position: relative; overflow: hidden;
-  }
-  .hero-bg {
-    position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none;
-    background: radial-gradient(ellipse 60% 60% at 70% 40%, rgba(124,110,245,0.12) 0%, transparent 70%),
-                radial-gradient(ellipse 40% 40% at 20% 80%, rgba(45,212,191,0.06) 0%, transparent 60%);
-  }
-  .hero-grid {
-    position: absolute; inset: 0; opacity: 0.03; pointer-events: none;
-    background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
-    background-size: 60px 60px;
-  }
-  .hero-tag {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: rgba(124,110,245,0.1); border: 0.5px solid rgba(124,110,245,0.3);
-    color: var(--accent3); padding: 6px 14px; border-radius: 999px;
-    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase;
-    margin-bottom: 1.5rem; width: fit-content;
-  }
-  .hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: inline-block; animation: pulse 2s infinite; }
-  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
-  h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 800; line-height: 1.08; letter-spacing: -2px; margin-bottom: 1.5rem; max-width: 700px; }
-  h1 .line2 { color: var(--accent2); display: block; }
-  .hero-bio { font-size: 1.05rem; color: var(--muted); max-width: 520px; font-weight: 300; line-height: 1.75; margin-bottom: 2.5rem; }
-  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
-  .btn-primary { background: var(--accent); color: #fff; padding: 0.75rem 1.75rem; border: none; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500; cursor: pointer; text-decoration: none; transition: background 0.2s, transform 0.15s; }
-  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
-  .btn-secondary { background: transparent; color: var(--text); padding: 0.75rem 1.75rem; border: 0.5px solid var(--border2); border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; cursor: pointer; text-decoration: none; transition: border-color 0.2s, transform 0.15s; }
-  .btn-secondary:hover { border-color: var(--accent); transform: translateY(-1px); }
-  .hero-stats { display: flex; gap: 3rem; margin-top: 4rem; padding-top: 2rem; border-top: 0.5px solid var(--border); }
-  .stat-num { font-family: 'Syne', sans-serif; font-size: 1.75rem; font-weight: 700; }
-  .stat-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
-
-  section { padding: 5rem 3rem; }
-  .section-label { font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 2px; color: var(--accent); margin-bottom: 0.5rem; }
-  h2 { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 700; letter-spacing: -1px; margin-bottom: 3rem; }
-  h2 span { color: var(--muted); }
-
-  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
-  .about-text p { color: var(--muted); font-weight: 300; line-height: 1.8; margin-bottom: 1rem; }
-  .about-text p strong { color: var(--text); font-weight: 500; }
-  .skills-grid { display: flex; flex-wrap: wrap; gap: 10px; }
-  .skill-tag { background: var(--bg3); border: 0.5px solid var(--border2); color: var(--text); padding: 6px 14px; border-radius: 6px; font-size: 0.825rem; }
-  .skill-tag.featured { border-color: rgba(124,110,245,0.4); color: var(--accent3); background: rgba(124,110,245,0.08); }
-
-  .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
-  .grid-4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
-
-  .card {
-    background: var(--card); border: 0.5px solid var(--border); border-radius: 12px;
-    padding: 1.5rem; text-decoration: none; color: inherit;
-    display: flex; flex-direction: column; gap: 0.75rem;
-    transition: border-color 0.2s, transform 0.2s;
-  }
-  .card:hover { transform: translateY(-3px); }
-  .card.article:hover { border-color: var(--accent); }
-  .card.notion:hover { border-color: var(--teal); }
-  .card.repo:hover { border-color: var(--amber); }
-
-  .card-meta { font-size: 0.75rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
-  .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); display: inline-block; }
-  .card-title { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 600; line-height: 1.4; }
-  .card-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; flex: 1; }
-  .card-link { font-size: 0.8rem; color: var(--accent); margin-top: auto; }
-  .card-link.teal { color: var(--teal); }
-  .card-link.amber { color: var(--amber); }
-
-  .badge { font-size: 0.72rem; padding: 3px 10px; border-radius: 999px; width: fit-content; font-weight: 500; }
-  .badge-teal { background: rgba(45,212,191,0.1); border: 0.5px solid rgba(45,212,191,0.25); color: var(--teal); }
-  .badge-amber { background: rgba(251,191,36,0.1); border: 0.5px solid rgba(251,191,36,0.25); color: var(--amber); }
-
-  .repo-meta { display: flex; gap: 1rem; font-size: 0.78rem; color: var(--muted); align-items: center; }
-  .lang-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); display: inline-block; }
-
-  .contact-wrapper { max-width: 560px; }
-  .contact-links { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
-  .contact-link { display: flex; align-items: center; gap: 1rem; background: var(--card); border: 0.5px solid var(--border); border-radius: 10px; padding: 1rem 1.25rem; text-decoration: none; color: inherit; transition: border-color 0.2s; }
-  .contact-link:hover { border-color: var(--border2); }
-  .contact-icon { width: 40px; height: 40px; border-radius: 8px; background: var(--bg3); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
-  .contact-info p { font-size: 0.9rem; font-weight: 500; }
-  .contact-info span { font-size: 0.8rem; color: var(--muted); }
-
-  .spinner-wrap { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 0.875rem; padding: 2rem 0; grid-column: 1/-1; }
-  .spinner { width: 18px; height: 18px; border: 2px solid var(--border2); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  footer { padding: 2rem 3rem; border-top: 0.5px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; color: var(--muted); }
-
-  @media (max-width: 768px) {
-    nav { padding: 1rem 1.5rem; }
-    .nav-links { display: none; }
-    .hero, section { padding-left: 1.5rem; padding-right: 1.5rem; }
-    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
-    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
-    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
-  }
+:root{--bg:#f3f6f8;--ink:#0f1f33;--mute:#526377;--line:#cfd9e2;--card:#fff;--mark:#c2362b;--ok:#0f7a55;--accent:#1d4ed8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 'Instrument Sans',system-ui,sans-serif}
+.wrap{max-width:1040px;margin:auto;padding:0 22px}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em}
+a{color:inherit}
+nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 0;border-bottom:1px solid var(--line)}
+nav strong{font-weight:600}
+nav div{display:flex;gap:20px}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+header{padding:72px 0 40px}
+h1{font-size:clamp(2.5rem,7vw,5rem);font-weight:800;max-width:14ch}
+header p{max-width:56ch;margin:22px 0 28px;color:var(--mute);font-size:1.15rem}
+.btn{display:inline-block;padding:12px 22px;border:2px solid var(--ink);border-radius:8px;text-decoration:none;font-weight:600;margin:0 8px 8px 0}
+.btn.main{background:var(--ink);color:#fff}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:10px}
+.lead{color:var(--mute);margin-bottom:28px;max-width:60ch}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 14px 40px -24px #0f1f3355}
+.q{padding:20px 24px;border-bottom:1px solid var(--line);color:var(--mute)}
+.a{padding:24px;font-size:1.15rem}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:16px 24px;border-bottom:1px solid var(--line)}
+.tabs button{background:none;color:var(--ink);border:1px solid var(--line)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.s{display:grid;grid-template-columns:90px 1fr 40px;gap:14px;align-items:center;padding:12px 24px}
+.s i{height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+.s i b{display:block;height:100%;background:var(--accent)}
+.note{margin:16px 0 0;font-size:.95rem}
+button{font:600 1rem 'Instrument Sans',system-ui,sans-serif;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:11px 20px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.row{display:grid;grid-template-columns:240px 1fr;gap:28px;padding:26px 0;border-top:1px solid var(--line)}
+.row h3{font-size:1.35rem}
+.row small{display:block;color:var(--mute);margin-top:6px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.cols h3{font-size:1.15rem;margin-bottom:8px;padding-top:12px;border-top:3px solid var(--ink)}
+footer{padding:64px 0 40px;border-top:1px solid var(--line)}
+footer small{display:block;margin-top:34px;color:var(--mute)}
+@media(max-width:700px){.row,.cols{grid-template-columns:1fr;gap:14px}header{padding-top:44px}}
 </style>
 </head>
 <body>
+<div class="wrap">
+<nav><strong>Oyalana Samuel (Kama)</strong><div><a href="#work">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+<header>
+<h1>AI Evaluation &amp; Operations Specialist</h1>
+<p>I check whether AI and support answers are accurate, safe and useful, then help teams fix the process behind them. Based in Nigeria, with a background in customer support, IT support and business analysis.</p>
+<a class="btn main" href="#sample">See how I evaluate</a><a class="btn" href="#contact">Get in touch</a>
+</header>
 
-<nav>
-  <a class="nav-logo" href="#"><span>OS</span> · Portfolio</a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#articles">Articles</a></li>
-    <li><a href="#notion">Notion</a></li>
-    <li><a href="#github">GitHub</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
-<section class="hero" id="home">
-  <div class="hero-bg"></div>
-  <div class="hero-grid"></div>
-  <div class="hero-tag">Available for AI Training & Evaluation</div>
-  <h1>Oyalana Samuel<span class="line2">AI Trainer & Python Dev</span></h1>
-  <p class="hero-bio">A contributor to AI development through data annotation, model evaluation, and prompt engineering. Combines strong analytical thinking with precise documentation skills — ideal for AI training and quality evaluation tasks.</p>
-  <div class="hero-ctas">
-    <a href="#articles" class="btn-primary">Read My Articles</a>
-    <a href="#contact" class="btn-secondary">Get in Touch</a>
-  </div>
-  <div class="hero-stats">
-    <div><div class="stat-num" id="stat-articles">—</div><div class="stat-label">Articles</div></div>
-    <div><div class="stat-num" id="stat-repos">—</div><div class="stat-label">GitHub Repos</div></div>
-    <div><div class="stat-num" id="stat-notion">—</div><div class="stat-label">Notion Docs</div></div>
-  </div>
+<section id="sample">
+<h2>Model evaluation: three tasks, one rubric</h2>
+<p class="lead">From my April 2026 comparison of ChatGPT, Claude and Gemini. Each response was scored out of 5 for accuracy, clarity, instruction following, tone and completeness. Pick a task.</p>
+<div class="demo">
+<div class="tabs" role="group" aria-label="Evaluation task"><button type="button" aria-pressed="false">Explain Wi-Fi</button><button type="button" aria-pressed="true">Sort support tickets</button><button type="button" aria-pressed="false">Rewrite for a child</button></div>
+<div class="q" id="prompt"></div>
+<div id="scores"></div>
+<div class="a" id="finding"></div>
+</div>
+<p class="lead note">A small independent exercise. Results may differ with other prompts and model versions.</p>
 </section>
 
-<section id="about" style="background: var(--bg2);">
-  <p class="section-label">Who I am</p>
-  <h2>About Me <span>/ Skills</span></h2>
-  <div class="about-grid">
-    <div class="about-text">
-      <p>I'm <strong>Oyalana Samuel</strong>, an AI Trainer and Python user based in Nigeria. My work sits at the intersection of <strong>human intelligence and machine learning</strong> — helping AI systems become smarter, safer, and more reliable.</p>
-      <p>I specialise in <strong>data annotation, model evaluation, and prompt engineering</strong>, with a strong eye for quality and nuance. I've also worked on AGI educator roles and have experience documenting complex AI workflows.</p>
-      <p>When I'm not training AI, I write technical articles on <strong>Medium</strong>, explore Python projects on <strong>GitHub</strong>, and organise my thinking in <strong>Notion</strong>.</p>
-    </div>
-    <div class="skills-grid">
-      <span class="skill-tag featured">Prompt Engineering</span>
-      <span class="skill-tag featured">Model Evaluation</span>
-      <span class="skill-tag featured">Data Annotation</span>
-      <span class="skill-tag featured">Python</span>
-      <span class="skill-tag">AI Training</span>
-      <span class="skill-tag">Quality Evaluation</span>
-      <span class="skill-tag">Technical Writing</span>
-      <span class="skill-tag">Documentation</span>
-      <span class="skill-tag">AGI Education</span>
-      <span class="skill-tag">IT Support</span>
-      <span class="skill-tag">Smart Contracts</span>
-      <span class="skill-tag">Analytical Thinking</span>
-    </div>
-  </div>
+<section id="work">
+<h2>Experience</h2>
+<div class="row"><div><h3>Software and AI use review</h3><small>SaaS company</small></div><p>I review how software and AI are used, looking at output quality and fit for the task.</p></div>
+<div class="row"><div><h3>Customer support operations</h3><small>Consummate Traders, Abuja<br>Aug 2024 to Jun 2025</small></div><p>Implemented Zendesk CRM, trained agents, applied risk-aware support practices and reported performance to senior leadership.</p></div>
+<div class="row"><div><h3>IT support and testing</h3><small>Internship, ACIC</small></div><p>My sample work from this area covers user acceptance testing: bug reports with steps to reproduce and severity, UX and accessibility recommendations, and a step-by-step training guide for non-technical staff.</p></div>
+<div class="row"><div><h3>Projects</h3><small>Built with AI assistance</small></div><p><a href="https://github.com/Kingsammir/Prompt-Testing-Evaluation-Tracker">Prompt testing and evaluation tracker</a><br><a href="https://github.com/Kingsammir/IT-Troubleshooting-Script">IT troubleshooting script</a><br><a href="https://github.com/Kingsammir/System-Diagnostics-Network-Monitor">System diagnostics and network monitor</a></p></div>
 </section>
 
-<section id="articles">
-  <p class="section-label">Medium</p>
-  <h2>Articles <span>/ Writing</span></h2>
-  <div id="articles-grid" class="grid-3">
-    <div class="spinner-wrap"><div class="spinner"></div> Loading articles...</div>
-  </div>
+<section id="skills">
+<h2>What I bring</h2>
+<div class="cols">
+<div><h3>AI evaluation</h3><p>LLM evaluation, prompt engineering, data annotation, AI training.</p></div>
+<div><h3>Operations</h3><p>Zendesk, agent training, escalation handling, performance reporting.</p></div>
+<div><h3>Technical</h3><p>IT support, business analysis, basic SQL, Web3 and smart contracts.</p></div>
+</div>
 </section>
 
-<section id="notion" style="background: var(--bg2);">
-  <p class="section-label">Notion Workspace</p>
-  <h2>Docs <span>/ Notes</span></h2>
-  <div id="notion-grid" class="grid-4">
-    <div class="spinner-wrap"><div class="spinner"></div> Loading Notion pages...</div>
-  </div>
-</section>
-
-<section id="github">
-  <p class="section-label">GitHub</p>
-  <h2>Projects <span>/ Code</span></h2>
-  <div id="github-grid" class="grid-3">
-    <div class="spinner-wrap"><div class="spinner"></div> Loading repositories...</div>
-  </div>
-</section>
-
-<section id="contact" style="background: var(--bg2);">
-  <p class="section-label">Let's connect</p>
-  <h2>Contact <span>/ Links</span></h2>
-  <div class="contact-wrapper">
-    <p style="color: var(--muted); font-weight:300; font-size:1rem; line-height:1.75;">Open to AI training contracts, data annotation roles, model evaluation projects, and technical writing opportunities.</p>
-    <div class="contact-links">
-      <a class="contact-link" href="https://medium.com/@kingsammir" target="_blank">
-        <div class="contact-icon">✍️</div>
-        <div class="contact-info"><p>Medium</p><span>@kingsammir · Articles on AI & Tech</span></div>
-      </a>
-      <a class="contact-link" href="https://github.com/kingsammir" target="_blank">
-        <div class="contact-icon">⚙️</div>
-        <div class="contact-info"><p>GitHub</p><span>kingsammir · Python Projects</span></div>
-      </a>
-      <a class="contact-link" href="https://notion.so" target="_blank">
-        <div class="contact-icon">📄</div>
-        <div class="contact-info"><p>Notion Workspace</p><span>Prompts, Templates & Documentation</span></div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <span>© 2026 Oyalana Samuel. Built with intention.</span>
-  <span>AI Trainer · Python Dev · Technical Writer</span>
+<footer id="contact">
+<h2>Let's talk</h2>
+<p class="lead">Open to conversations about AI evaluation and operations work.</p>
+<a class="btn main" href="mailto:oyalanasam@gmail.com">Email me</a><a class="btn" href="https://medium.com/@kingsammir">Medium</a><a class="btn" href="https://github.com/kingsammir">GitHub</a>
+<small>© 2026 Oyalana Samuel</small>
 </footer>
-
+</div>
 <script>
-async function fetchAndRender(url, gridId, renderer, statId) {
-  const grid = document.getElementById(gridId);
-  try {
-    const res = await fetch(url);
-    const data = await res.json();
-    if (!data || (Array.isArray(data) && !data.length)) throw new Error('empty');
-    grid.innerHTML = renderer(data);
-    if (statId) document.getElementById(statId).textContent = Array.isArray(data) ? data.length : '—';
-  } catch (e) {
-    grid.innerHTML = `<p style="color:var(--muted);font-size:0.875rem;grid-column:1/-1;">Could not load content. Check back soon.</p>`;
-  }
-}
-
-function renderArticles(articles) {
-  return articles.map(a => `
-    <a class="card article" href="${a.url}" target="_blank">
-      <div class="card-meta"><span class="dot"></span><span>${a.date}</span><span>·</span><span>${a.categories}</span></div>
-      <div class="card-title">${a.title}</div>
-      <div class="card-link">Read on Medium →</div>
-    </a>
-  `).join('') + `
-    <a class="card article" href="https://medium.com/@kingsammir" target="_blank" style="justify-content:center;align-items:center;border-style:dashed;min-height:120px;">
-      <div style="text-align:center;color:var(--muted)"><div style="font-size:1.5rem;margin-bottom:6px">📖</div><div style="font-size:0.85rem">View all on Medium</div></div>
-    </a>`;
-}
-
-function renderNotion(pages) {
-  return pages.map(p => `
-    <a class="card notion" href="${p.url}" target="_blank">
-      <div style="font-size:1.4rem">${p.icon}</div>
-      <div class="card-title">${p.title}</div>
-      <div class="card-meta">${new Date(p.lastEdited).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'})}</div>
-      <div class="card-link teal">Open in Notion →</div>
-    </a>
-  `).join('');
-}
-
-function renderRepos(repos) {
-  return repos.map(r => `
-    <a class="card repo" href="${r.html_url}" target="_blank">
-      <div class="card-title">📦 ${r.name}</div>
-      <div class="card-desc">${r.description || 'No description provided.'}</div>
-      <div class="repo-meta">
-        ${r.language ? `<span style="display:flex;align-items:center;gap:5px"><span class="lang-dot"></span>${r.language}</span>` : ''}
-        <span>★ ${r.stargazers_count}</span>
-        <span>🍴 ${r.forks_count}</span>
-      </div>
-    </a>
-  `).join('');
-}
-
-fetchAndRender('/api/medium', 'articles-grid', renderArticles, 'stat-articles');
-fetchAndRender('/api/notion', 'notion-grid', renderNotion, 'stat-notion');
-fetchAndRender('/api/github', 'github-grid', renderRepos, 'stat-repos');
+const T=[["Explain how Wi-Fi works to a non-technical person, with an analogy, under 100 words, no jargon.",[4.8,4.8,3.8],"Gemini was accurate and the most complete, but used jargon it was told to avoid."],
+["Classify three support tickets. One category each, no explanation.",[5,5,3],"All three classified correctly. Gemini added explanations after being told not to."],
+["Rewrite a sentence about mitochondria for a 10-year-old, in one fun sentence.",[5,5,4],"All were child-friendly. Gemini's kitchen analogy was slightly confusing."]];
+const B=[...document.querySelectorAll('.tabs button')];
+function show(i){const t=T[i];B.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+document.getElementById('prompt').textContent='Task: '+t[0];
+document.getElementById('scores').innerHTML=['ChatGPT','Claude','Gemini'].map((m,k)=>`<div class="s"><span>${m}</span><i><b style="width:${t[1][k]*20}%"></b></i><span>${t[1][k].toFixed(1)}</span></div>`).join('');
+document.getElementById('finding').textContent=t[2]}
+B.forEach((b,i)=>b.onclick=()=>show(i));show(1);
 </script>
 </body>
 </html>
