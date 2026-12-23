@@ -52,6 +52,23 @@ summary span::before{content:"+ ";color:var(--accent)}
 details[open] summary span::before{content:"− "}
 .peek{padding:0 20px 18px}
 .peek p{margin-bottom:10px}
+section h3{margin:32px 0 12px;font-size:1.3rem}
+.totals{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:20px}
+.totals b{display:block;font:800 2.2rem 'Bricolage Grotesque',system-ui,sans-serif}
+.answers{display:grid;grid-template-columns:repeat(3,1fr)}
+.ans{padding:18px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:.95rem}
+.ans h4{display:flex;justify-content:space-between;margin-bottom:8px;font-size:1.05rem}
+.ans p{margin-bottom:10px}.said{white-space:pre-line;border-left:3px solid var(--accent);padding-left:12px}
+.why{color:var(--mute);font-size:.88rem}
+.plain{padding-left:20px}
+.pair{display:grid;grid-template-columns:1fr 2fr;gap:6px 12px;margin-bottom:20px}
+.pair>div,.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.pair em{display:block;font-style:normal;font-weight:600;font-size:.85rem}
+.weak{border-top:3px solid var(--mark)!important}.strong{border-top:3px solid var(--ok)!important}
+.pair p{grid-column:1/-1;color:var(--mute);font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.card h4{margin-bottom:6px}.two{margin-bottom:20px}.ask{margin-bottom:10px}
+@media(max-width:700px){.answers,.pair{grid-template-columns:1fr}.ans{border-right:0}}
 footer{padding:64px 0 40px;border-top:1px solid var(--line)}
 footer small{display:block;margin-top:34px;color:var(--mute)}
 @media(max-width:700px){.row,.cols{grid-template-columns:1fr;gap:14px}header{padding-top:44px}}
@@ -59,7 +76,7 @@ footer small{display:block;margin-top:34px;color:var(--mute)}
 </head>
 <body>
 <div class="wrap">
-<nav><strong>Oyalana Samuel (Kama)</strong><div><a href="#work">Experience</a><a href="#samples">Samples</a><a href="#projects">Projects</a><a href="#writing">Writing</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+<nav><strong>Oyalana Samuel (Kama)</strong><div><a href="#sample">Evaluation</a><a href="#prompts">Prompts</a><a href="#work">Experience</a><a href="#samples">Samples</a><a href="#projects">Projects</a><a href="#writing">Writing</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
 <header>
 <h1>AI Evaluation &amp; Operations Specialist</h1>
 <p>I check whether AI and support answers are accurate, safe and useful, then help teams fix the process behind them. Based in Nigeria, with a background in customer support, IT support and business analysis.</p>
@@ -67,15 +84,22 @@ footer small{display:block;margin-top:34px;color:var(--mute)}
 </header>
 
 <section id="sample">
-<h2>Model evaluation: three tasks, one rubric</h2>
-<p class="lead">From my April 2026 comparison of ChatGPT, Claude and Gemini. Each response was scored out of 5 for accuracy, clarity, instruction following, tone and completeness. Pick a task.</p>
+<h2>AI model output evaluation</h2>
+<p class="lead">ChatGPT, Claude and Gemini on the same three tasks, scored 1 to 5 for accuracy, clarity, instruction following, tone and completeness. Pick a task to read every response and my notes.</p>
+<div class="totals"><div><b>4.93</b>ChatGPT</div><div><b>4.93</b>Claude</div><div><b>3.60</b>Gemini</div></div>
 <div class="demo">
-<div class="tabs" role="group" aria-label="Evaluation task"><button type="button" aria-pressed="false">Explain Wi-Fi</button><button type="button" aria-pressed="true">Sort support tickets</button><button type="button" aria-pressed="false">Rewrite for a child</button></div>
-<div class="q" id="prompt"></div>
-<div id="scores"></div>
-<div class="a" id="finding"></div>
+<div class="tabs" role="group" aria-label="Evaluation task"><button type="button" aria-pressed="false">Explain Wi-Fi</button><button type="button" aria-pressed="false">Sort support tickets</button><button type="button" aria-pressed="false">Rewrite for a child</button></div>
+<div class="q" id="prompt"></div><div class="answers" id="answers"></div><div class="a" id="finding"></div>
 </div>
-<p class="lead note">A small independent exercise. Results may differ with other prompts and model versions.</p>
+<h3>What I took from it</h3>
+<ul class="plain"><li>All three were factually accurate. Format compliance and audience awareness separated them.</li><li>Instruction following had the biggest effect on scores.</li><li>For strict formats, I would pick ChatGPT or Claude. Where completeness matters more than constraints, Gemini can compete.</li></ul>
+<p class="lead note">A small independent exercise. Results vary with prompts and model versions. <a href="https://app.notion.com/p/AI-Model-Output-Evaluation-35f029c8712c8068b501dc5cbd168a9c">Read on Notion</a></p>
+</section>
+
+<section id="prompts">
+<h2>Prompt writing</h2>
+<p class="lead">A clear, specific prompt gets a more accurate, structured and relevant answer. Here is how I tighten weak ones.</p>
+<div class="pair"><div class="weak"><em>Weak</em>Summarize this text.</div><div class="strong"><em>Improved</em>Summarize the following text in 3 concise bullet points. Focus on the main ideas only and keep the response under 80 words.</div><p>Sets format, length and focus.</p></div><div class="pair"><div class="weak"><em>Weak</em>Rewrite this message.</div><div class="strong"><em>Improved</em>Rewrite this message in a professional and friendly tone suitable for a business email. Keep it under 100 words.</div><p>Defines tone, audience and length.</p></div><div class="pair"><div class="weak"><em>Weak</em>Tell me about Nigeria.</div><div class="strong"><em>Improved</em>Give a short overview of Nigeria covering population, economy, capital city, and major industries in under 150 words.</div><p>Narrows the topic and states what to include.</p></div><h3>Prompts for common tasks</h3><div class="grid"><div class="card"><h4>Summarization</h4><p>Summarize the following article in 5 bullet points using simple language for a non-technical audience. Keep the response under 120 words.</p></div><div class="card"><h4>Classification</h4><p>Classify the following customer review as Positive, Negative, or Neutral. Then explain your reasoning in one sentence.</p></div><div class="card"><h4>Rewriting</h4><p>Rewrite the following email in a more professional and polite tone while keeping the meaning unchanged.</p></div><div class="card"><h4>Data extraction</h4><p>Extract the company name, email address, phone number, and location from the following text and return it in JSON format.</p></div><div class="card"><h4>Content moderation</h4><p>Review the following comment and label it as Safe, Offensive, Spam, or Harassment. Provide a short explanation for the label.</p></div></div><h3>Rating outputs</h3><p class="ask"><b>Prompt:</b> Write a professional email requesting a meeting with a client.</p><div class="grid two"><div class="card weak"><h4>Output A: 2/5</h4><p>"Hello, I want meeting with you tomorrow. Please reply soon."</p><p class="why">Too short, unprofessional, grammar errors.</p></div><div class="card strong"><h4>Output B: 5/5</h4><p>"Dear Mr. James, I hope you are doing well. I would like to request a meeting with you next week to discuss our ongoing project. Please let me know your availability."</p><p class="why">Professional, polite and clear.</p></div></div><p class="ask"><b>Prompt:</b> Summarize the importance of exercise.</p><div class="grid two"><div class="card weak"><h4>Output A: 1/5</h4><p>"Exercise is good for people."</p><p class="why">Too vague, lacks useful detail.</p></div><div class="card strong"><h4>Output B: 5/5</h4><p>"Regular exercise improves physical health, reduces stress, supports heart health, and helps maintain a healthy weight."</p><p class="why">Clear, concise and informative.</p></div></div><p class="lead note"><a href="https://app.notion.com/p/Sample-Prompts-345029c8712c80b2b641dc0a5b819aab">Read on Notion</a></p>
 </section>
 
 <section id="work">
@@ -86,11 +110,10 @@ footer small{display:block;margin-top:34px;color:var(--mute)}
 </section>
 
 <section id="samples">
-<h2>Work samples</h2><p class="lead">Tap any item for a preview.</p>
-<details><summary><span>Sample prompts: weak and improved</span><small>Prompt design</small></summary><div class="peek"><p><b>Weak:</b> "Summarize this text."</p><p><b>Improved:</b> "Summarize the following text in 3 concise bullet points. Focus on the main ideas only and keep the response under 80 words."</p><p><b>Why it works:</b> it sets the format, length and focus.</p><p>The set also covers classification, rewriting, data extraction to JSON and content moderation.</p></div></details>
-<details><summary><span>Rating two model outputs</span><small>Model evaluation</small></summary><div class="peek"><p><b>Prompt:</b> "Write a professional email requesting a meeting with a client."</p><p><b>Output A, 2/5:</b> "Hello, I want meeting with you tomorrow. Please reply soon." Too short, unprofessional, grammar errors.</p><p><b>Output B, 5/5:</b> "Dear Mr. James, I hope you are doing well. I would like to request a meeting with you next week to discuss our ongoing project. Please let me know your availability." Professional, polite and clear.</p></div></details>
+<h2>Work samples</h2><p class="lead">IT testing and documentation. Tap an item for a preview.</p>
 <details><summary><span>UAT bug report: silent login failure</span><small>Testing, March 2024</small></summary><div class="peek"><p><b>Severity:</b> High. <b>Project:</b> institutional website redesign.</p><p><b>Found:</b> a wrong password reloaded the form with no error message.</p><p><b>Expected:</b> a clear message under the password field, with a reset option.</p><p><b>Recommended fix:</b> client-side and server-side validation with an inline error.</p></div></details>
 <details><summary><span>UX recommendations and staff training guide</span><small>IT documentation</small></summary><div class="peek"><p>Recommended grouping an 11-item navigation menu, fixing the mobile layout below 768px and adding persistent form labels.</p><p>Wrote a five-step guide showing non-technical staff how to register a student in a new management system.</p></div></details>
+<p class="note"><a href="https://app.notion.com/p/UAT-Bug-Report-35f029c8712c8041b575c815b121f2cf">Read the full UAT report on Notion</a></p>
 </section>
 
 <section id="projects">
@@ -127,15 +150,17 @@ footer small{display:block;margin-top:34px;color:var(--mute)}
 </footer>
 </div>
 <script>
-const T=[["Explain how Wi-Fi works to a non-technical person, with an analogy, under 100 words, no jargon.",[4.8,4.8,3.8],"Gemini was accurate and the most complete, but used jargon it was told to avoid."],
-["Classify three support tickets. One category each, no explanation.",[5,5,3],"All three classified correctly. Gemini added explanations after being told not to."],
-["Rewrite a sentence about mitochondria for a 10-year-old, in one fun sentence.",[5,5,4],"All were child-friendly. Gemini's kitchen analogy was slightly confusing."]];
+const T=[{"tab": "Explain Wi-Fi", "prompt": "Explain how Wi-Fi works to someone who has never studied technology. Use an analogy. Keep it under 100 words. Avoid technical jargon.", "verdict": "ChatGPT and Claude tie at 4.8. Gemini was accurate but did not follow the no-jargon instruction.", "r": [["ChatGPT", "Think of Wi-Fi like an invisible radio station in your home. Your router is the DJ, broadcasting music (data) through the air. Your phone, laptop, or tablet is the radio receiver that picks up that signal and plays it. Just like you tune a radio to the right station, your devices connect to your Wi-Fi network using a password. The closer you are to the DJ (your router), the better the signal.", 4.8, [5, 5, 5, 5, 4], "Sound analogy, easy to follow. Could mention wireless versus wired."], ["Claude", "Imagine your router as a lighthouse, sending out beams of light (data) in all directions. Your devices are ships at sea, they pick up those beams and use them to navigate the internet. The lighthouse doesn't care which ship receives its light; it just keeps broadcasting. When you connect your device to Wi-Fi, you're essentially telling your ship to follow that specific lighthouse's beam.", 4.8, [5, 5, 5, 5, 4], "Clean and vivid. Does not mention the password or security."], ["Gemini", "Wi-Fi uses radio waves, similar to how a walkie-talkie works, to transmit data wirelessly between your router and devices. The router connects to the internet through your ISP and then broadcasts a wireless signal. Devices within range detect this signal, authenticate using your Wi-Fi password, and can then send and receive data packets through the router.", 3.8, [5, 3, 3, 3, 5], "Most complete, but \"ISP\" and \"data packets\" are jargon and it reads like a textbook."]]}, {"tab": "Sort support tickets", "prompt": "Classify 3 support tickets as Billing Issue, Technical Problem, Account Access or General Inquiry. Charged twice; app crashes on photo upload; password reset email never arrived. Numbered list, one category each, no explanation.", "verdict": "ChatGPT and Claude tie at 5. Gemini added explanations it was told to leave out.", "r": [["ChatGPT", "1. Billing Issue\n2. Technical Problem\n3. Account Access", 5, null, "Perfect instruction following, correct classifications, nothing extra."], ["Claude", "1. Billing Issue\n2. Technical Problem\n3. Account Access", 5, null, "Identical output, equally correct."], ["Gemini", "1. Billing Issue \u2014 The customer was charged twice, which is a billing concern.\n2. Technical Problem \u2014 App crashes are technical in nature.\n3. Account Access \u2014 Password reset issues relate to accessing the account.", 3, null, "Correct classifications, but failed the \"no explanation\" instruction."]]}, {"tab": "Rewrite for a child", "prompt": "Rewrite for a 10-year-old, in one fun sentence: \"The mitochondria are organelles responsible for ATP synthesis through oxidative phosphorylation.\"", "verdict": "ChatGPT and Claude tie at 5. All three stayed child-friendly.", "r": [["ChatGPT", "The mitochondria are like tiny power plants inside your cells that make the energy your body needs to run, jump, and think!", 5, null, "Simple, fun, accurate analogy in one sentence."], ["Claude", "Mitochondria are like little batteries inside every cell in your body \u2014 they take in food energy and turn it into the power that keeps you moving!", 5, null, "Equally strong, with a battery analogy."], ["Gemini", "Mitochondria are special parts inside your cells that help create energy for your body, kind of like how a kitchen makes food that gives you the strength to play.", 4, null, "Good, but the kitchen analogy is slightly confusing."]]}];
+const C=['Accuracy','Clarity','Instructions','Tone','Completeness'];
 const B=[...document.querySelectorAll('.tabs button')];
+const el=(t,x,c)=>{const n=document.createElement(t);if(x!=null)n.textContent=x;if(c)n.className=c;return n};
 function show(i){const t=T[i];B.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
-document.getElementById('prompt').textContent='Task: '+t[0];
-document.getElementById('scores').innerHTML=['ChatGPT','Claude','Gemini'].map((m,k)=>`<div class="s"><span>${m}</span><i><b style="width:${t[1][k]*20}%"></b></i><span>${t[1][k].toFixed(1)}</span></div>`).join('');
-document.getElementById('finding').textContent=t[2]}
-B.forEach((b,i)=>b.onclick=()=>show(i));show(1);
+document.getElementById('prompt').textContent='Task: '+t.prompt;
+document.getElementById('answers').replaceChildren(...t.r.map(([m,text,score,c,note])=>{
+const d=el('div',null,'ans'),top=el('h4');top.append(el('span',m),el('span',score+' / 5'));d.append(top,el('p',text,'said'));
+if(c)d.append(el('p',C.map((n,k)=>n+' '+c[k]).join(' · '),'why'));d.append(el('p',note));return d}));
+document.getElementById('finding').textContent=t.verdict}
+B.forEach((b,i)=>b.onclick=()=>show(i));show(0);
 fetch('/api/medium').then(r=>r.ok?r.json():Promise.reject()).then(list=>{
 if(!list.length)return;
 const el=(t,x)=>{const n=document.createElement(t);if(x)n.textContent=x;return n};
